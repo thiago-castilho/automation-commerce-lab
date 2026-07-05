@@ -1,0 +1,30 @@
+{
+  "name": "automation-commerce-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent e-commerce target application for automation framework POCs.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @acl/shared && concurrently \"npm run dev -w @acl/api\" \"npm run dev -w @acl/web\"",
+    "build": "npm run build -w @acl/shared && npm run build -w @acl/api && npm run build -w @acl/web",
+    "lint": "npm run build -w @acl/shared && npm run lint -w @acl/api && npm run lint -w @acl/web",
+    "typecheck": "npm run build -w @acl/shared && npm run typecheck -w @acl/api && npm run typecheck -w @acl/web",
+    "test": "npm run test -w @acl/api && npm run test -w @acl/web",
+    "db:migrate": "npm run db:migrate -w @acl/api",
+    "db:seed": "npm run db:seed -w @acl/api",
+    "docker:postgres": "docker compose up -d postgres",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down -v"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prisma": "^6.19.3",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
